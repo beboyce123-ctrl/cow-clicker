@@ -9,7 +9,7 @@ import Bucket from "./components/Bucket.jsx";
 
 
 function App() {
-  const { score, click, buy, totalScore} = useGame();
+  const { score, click, buy, totalScore, getCost } = useGame();
 
   return (
       <main>
@@ -19,7 +19,7 @@ function App() {
         </div>
         <ScoreDisplay score={score} />
         <h2>Upgrades</h2>
-        <UpgradeShop upgrades={upgrades} score={score} onBuy={buy} />
+        <UpgradeShop upgrades={upgrades} score={score} onBuy={buy} getCost={ getCost } />
       </main>
   );
 }

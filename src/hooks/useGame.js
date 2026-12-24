@@ -5,19 +5,26 @@ export function useGame() {
     const [perClick, setPerClick] = useState(1);
     const nextMilestone = useRef(16500);
     const [totalScore, setTotalScore] = useState(0);
+    const [owned, setOwned] = useState(0);
+
+    const getCost = (upgrade) =>
+        Math.floor(upgrade.cost * Math.pow(1.15, owned[upgrade.id] ?? 0));
 
     const click = () => {
         setScore(s => s + perClick);
         setTotalScore(t => t + perClick);
-        /*const sound = new Audio("/sussy-moo-long.mp3");
+        /*const sound = new Audio(`${import.meta.env.BASE_URL}sussy-moo-long.mp3`);
         sound.volume = 0.5;
         sound.play().catch(err => console.log("Couldn't play sound:", err));*/
     }
 
     const buy = (upgrade) => {
-        if (score < upgrade.cost) return;
-        setScore(s => s - upgrade.cost);
-        setPerClick(c => c + (upgrade.perClick ?? 0));
+        const price = getCost(upgrade);
+        if (score < price) return;
+        setScore(s => s - price);
+        setPerClick(c => c + upgrade.perClick);
+        setOwned(o => ({ ...o, [upgrade.id]: (o[upgrade.id] ?? 0) + 1 }));
+
     };
 
     useEffect(() => {
@@ -31,5 +38,5 @@ export function useGame() {
     }, [score]);
 
 
-    return { score, perClick, click, buy, totalScore };
+    return { score, perClick, click, buy, totalScore, getCost };
 }

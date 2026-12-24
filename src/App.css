@@ -1,0 +1,45 @@
+body{
+    background: wheat;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.bucket{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+    width: 399px;
+    height: 399px;
+    overflow: hidden;
+}
+
+.cow-row{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+}
+
+.cow-row .click-button {
+    grid-column: 2; /* middle */
+}
+
+.cow-row .bucket {
+    grid-column: 3; /* right */
+    justify-self: center;
+}
+
+.points{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+}

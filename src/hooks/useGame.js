@@ -22,7 +22,7 @@ export function useGame() {
 
     useEffect(() => {
         if (totalScore >= nextMilestone.current) {
-            const sound = new Audio("/cow-moo.mp3");
+            const sound = new Audio(`${import.meta.env.BASE_URL}cow-moo.mp3`);
             sound.volume = 0.5;
             sound.play().catch(err => console.log("Couldn't play sound:", err));
 

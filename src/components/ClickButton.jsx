@@ -25,7 +25,7 @@ export default function ClickButton({ onClick }) {
             <img
                 key={clicks}
                 className={clicks > 0 ? "wiggle" : ""}
-                src="/cow.png"
+                src={`${import.meta.env.BASE_URL}cow.png`}
                 alt="Click the cow"
                 draggable="false"
             />
@@ -33,8 +33,8 @@ export default function ClickButton({ onClick }) {
                 <img
                     key={popup.id}
                     className="popup"
-                    src="/splat01.png"
-                    alt=""
+                    src={`${import.meta.env.BASE_URL}splat01.png`}
+                    alt="Milk"
                     style={{ left: `calc(50% + ${popup.x}px)`, top: `calc(50% + ${popup.y}px)` }}
                     onAnimationEnd={() => setPopups(p => p.filter(item => item.id !== popup.id))}
                 />
